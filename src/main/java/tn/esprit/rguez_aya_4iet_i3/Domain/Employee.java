@@ -11,7 +11,7 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @ToString
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class Employe {
+public class Employee {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,4 +23,6 @@ public class Employe {
     @Enumerated(EnumType.STRING)
     RoleEmploye role;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    Agence agence;
 }

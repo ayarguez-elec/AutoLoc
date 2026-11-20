@@ -5,6 +5,8 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -14,15 +16,30 @@ import java.math.BigDecimal;
 @ToString
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Vehicule {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long idVehicule;
-    String immatricution;
+
+    String immatriculation;
     String marque;
-    String model;
+    String modele;
+
     @Enumerated(EnumType.STRING)
     CategorieVehicule categorie;
+
     BigDecimal tarifJournalier;
+
     @Enumerated(EnumType.STRING)
     StatutVehicule statut;
+
+    @ManyToOne
+    Agence agence;
+
+    @ManyToMany
+    List<Equipement> equipments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "vehicule")
+    @ToString.Exclude
+    List<Reservation> reservations = new ArrayList<>();
 }

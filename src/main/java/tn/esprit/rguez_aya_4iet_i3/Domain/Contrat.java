@@ -3,8 +3,10 @@ package tn.esprit.rguez_aya_4iet_i3.Domain;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Getter
@@ -23,4 +25,9 @@ public class Contrat {
     BigDecimal montantTotal;
     boolean valide;
 
+    @OneToOne(mappedBy = "contrat")
+    Reservation reservation;
+
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    List<Paiement> paiements;
 }

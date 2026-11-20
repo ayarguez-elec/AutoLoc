@@ -3,6 +3,7 @@ package tn.esprit.rguez_aya_4iet_i3.Domain;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+
 import java.util.List;
 
 @Entity
@@ -19,5 +20,8 @@ public class Equipement {
     Long idEquipement;
 
     String libelle;
+
+    @ManyToMany(mappedBy = "equipments")
+    List<Vehicule> vehicules;
 
 }

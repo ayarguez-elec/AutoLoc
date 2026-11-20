@@ -24,4 +24,12 @@ public class Reservation {
     @Enumerated(EnumType.STRING)
     StatutReservation statut;
 
+    @OneToOne
+    Contrat contrat;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    Vehicule vehicule;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    Client client;
 }
