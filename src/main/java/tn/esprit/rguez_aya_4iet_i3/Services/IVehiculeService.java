@@ -1,6 +1,7 @@
 package tn.esprit.rguez_aya_4iet_i3.Services;
 
 import tn.esprit.rguez_aya_4iet_i3.Domain.Vehicule;
+import tn.esprit.rguez_aya_4iet_i3.Web.Dto.VehiculeDto;
 
 import java.util.List;
 
@@ -11,6 +12,18 @@ public interface IVehiculeService {
     void deleteVehicule(Long id);
     List<Vehicule> getAllVehicules();
     Vehicule assignVehiculeToAgence(Long idVehicule,Long idAgence);
-    Vehicule assignVehiculeToEquipement(Long idVehicule,Long idEquipement);
 
+    Vehicule assignVehiculeToEquipement(Long idVehicule, Long idEquipement);
+
+    Vehicule unAssignVehiculeToAgence(Long idVehicule, Long idAgence);
+
+    Vehicule unAssignVehiculeToEquipement(Long idVehicule, Long idEquipement);
+
+    Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence);
+
+    Vehicule addVehiculeWithEquipementAndAssignToAgence(Vehicule vehicule,Long idAgence);
+
+    VehiculeDto toDTO(Vehicule vehicule);
+
+    VehiculeDto getVehiculeDtoById(Long id);
 }

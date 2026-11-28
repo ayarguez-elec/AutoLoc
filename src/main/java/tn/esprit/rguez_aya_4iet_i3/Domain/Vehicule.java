@@ -36,7 +36,7 @@ public class Vehicule {
     @ManyToOne
     Agence agence;
 
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.PERSIST)
     List<Equipement> equipments = new ArrayList<>();
 
     @OneToMany(mappedBy = "vehicule")
