@@ -9,6 +9,8 @@ import java.math.BigDecimal;
 @Setter
 
 public class VehiculeDto {
+
+    Long idVehicule;
     String immatriculation;
     String marque;
     String models;

@@ -2,16 +2,16 @@ package tn.esprit.rguez_aya_4iet_i3.Services.Impls;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import tn.esprit.rguez_aya_4iet_i3.Domain.Agence;
-import tn.esprit.rguez_aya_4iet_i3.Domain.Equipement;
-import tn.esprit.rguez_aya_4iet_i3.Domain.Vehicule;
+import tn.esprit.rguez_aya_4iet_i3.Domain.*;
 import tn.esprit.rguez_aya_4iet_i3.Repositories.IAgenceRepository;
 import tn.esprit.rguez_aya_4iet_i3.Repositories.IEquipementRepository;
 import tn.esprit.rguez_aya_4iet_i3.Repositories.IVehiculeRepository;
 import tn.esprit.rguez_aya_4iet_i3.Services.IVehiculeService;
 import tn.esprit.rguez_aya_4iet_i3.Web.Dto.VehiculeDto;
 import tn.esprit.rguez_aya_4iet_i3.Web.Dto.VehiculeMapper;
+import tn.esprit.rguez_aya_4iet_i3.Web.Dto.VehiculeRequestDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 @Service
 @RequiredArgsConstructor
@@ -19,10 +19,12 @@ public class VehiculeService implements IVehiculeService {
 
 
     private final IVehiculeRepository vehiculeRepository;
-    private final AgenceService agenceService;
     private final IAgenceRepository IAgenceRepository;
     private final IEquipementRepository IEquipementRepository;
     private final VehiculeMapper vehiculeMapper;
+
+    private final IAgenceRepository agenceRepository;
+    private final IEquipementRepository equipementRepository;
 
     @Override
     public Vehicule createVehicule(Vehicule vehicule) {
@@ -105,6 +107,20 @@ public class VehiculeService implements IVehiculeService {
         return vehiculeRepository.save(vehicule);
     }
 
+    //Méthode statique
+    //@Override
+    //public VehiculeDto toDTO(Vehicule vehicule) {
+    // VehiculeDto vehiculeDto = new VehiculeDto();
+    //vehiculeDto.setId(vehicule.getIdVehicule());
+    // vehiculeDto.setImmatriculation(vehiculeDto.getImmatriculation());
+    // vehiculeDto.setMarque(vehiculeDto.getMarque());
+    // vehiculeDto.setModels(vehiculeDto.getModels());
+    // vehiculeDto.setCategorie(vehiculeDto.getCategorie());
+    //  vehiculeDto.setTarifJournaliser(vehiculeDto.getTarifJournaliser());
+    // vehiculeDto.setNomAgence(vehiculeDto.getNomAgence());
+    //  return vehiculeDto;
+    //}
+
     @Override
     public VehiculeDto toDTO(Vehicule vehicule) {
         if (vehicule == null) {
@@ -113,22 +129,38 @@ public class VehiculeService implements IVehiculeService {
         return vehiculeMapper.toDto(vehicule);
     }
 
-    //@Override
-    //public VehiculeDto toDTO(Vehicule vehicule) {
-       // VehiculeDto vehiculeDto = new VehiculeDto();
-       // vehiculeDto.setImmatriculation(vehiculeDto.getImmatriculation());
-       // vehiculeDto.setMarque(vehiculeDto.getMarque());
-       // vehiculeDto.setModels(vehiculeDto.getModels());
-       // vehiculeDto.setCategorie(vehiculeDto.getCategorie());
-      //  vehiculeDto.setTarifJournaliser(vehiculeDto.getTarifJournaliser());
-       // vehiculeDto.setNomAgence(vehiculeDto.getNomAgence());
-      //  return vehiculeDto;
-    //}
-
+    //Méthode dynamique (gérer par spring)
     @Override
     public VehiculeDto getVehiculeDtoById(Long id) {
         Vehicule vehicule = vehiculeRepository.findById(id).orElse(null);
         return toDTO(vehicule);
     }
 
+    @Override
+    public Vehicule create(VehiculeRequestDto vehiculeRequestDto) {
+        Vehicule vehicule = vehiculeMapper.toEntity(vehiculeRequestDto);
+        vehicule.setStatut(StatutVehicule.DISPONIBLE);
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeByCategorieAndTarifJournalier(CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
+        return vehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeByCategorieAndAgenceName(CategorieVehicule categorie, String nomAgence) {
+        // Call the @Query method from the repository
+        return vehiculeRepository.findByCategorieAndAgenceNameWithQuery(categorie, nomAgence);
+    }
+
+    //@Override
+    //public List<Vehicule> getVehiculeByCategorieAndAgenceName(CategorieVehicule categorie, String nomAgence) {
+    //    return vehiculeRepository.findByCategorieAndAgence_Nom(categorie,nomAgence);
+    //}
 }

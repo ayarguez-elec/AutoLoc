@@ -2,13 +2,17 @@ package tn.esprit.rguez_aya_4iet_i3.Web.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.rguez_aya_4iet_i3.Domain.CategorieVehicule;
 import tn.esprit.rguez_aya_4iet_i3.Domain.Vehicule;
 import tn.esprit.rguez_aya_4iet_i3.Services.Impls.VehiculeService;
 import tn.esprit.rguez_aya_4iet_i3.Web.Dto.VehiculeDto;
+import tn.esprit.rguez_aya_4iet_i3.Web.Dto.VehiculeRequestDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name="Vehicule", description="Gestion des Véhicules")
@@ -92,4 +96,39 @@ public class VehiculeRestController {
         VehiculeDto dto = vehiculeService.getVehiculeDtoById(id);
         return dto != null ? ResponseEntity.ok(dto) : ResponseEntity.notFound().build();
     }
+
+    @Operation(summary = "Ajouter un Véhicule (via DTO)")
+    @PostMapping("/dto")
+    public Vehicule createVehicule(@Valid @RequestBody VehiculeRequestDto vehiculeRequestDto) {
+        return vehiculeService.create(vehiculeRequestDto);
+    }
+
+    @Operation(summary = "Filtrer par categorie")
+    @GetMapping("/categorie/{categorie}")
+    List<Vehicule> getVehiculeByCategorie(@PathVariable CategorieVehicule categorie){
+        return vehiculeService.getVehiculeByCategorie(categorie);
+
+    }
+    @Operation(summary = "Filtrer par categorie and tarif journalier")
+    @GetMapping("/categorie/{categorie}/{min}/{max}")
+    List<Vehicule> getVehiculeByCategorieAndTarifJournalier(@PathVariable CategorieVehicule categorie,
+                                                            @PathVariable  BigDecimal min, @PathVariable BigDecimal max){
+        return vehiculeService.getVehiculeByCategorieAndTarifJournalier(categorie,min,max);
+    }
+
+    @Operation(summary = "Filtrer par categorie et nom d'agence")
+    @GetMapping("/categorie/{categorie}/{nomAgence}")
+    List<Vehicule> getVehiculeByCategorieAndAgenceName(
+            @PathVariable CategorieVehicule categorie,
+            @PathVariable String nomAgence) {
+
+        return vehiculeService.getVehiculeByCategorieAndAgenceName(categorie, nomAgence);
+    }
+
+    //@Operation(summary = "Filtrer par categorie et nom d'agence")
+    //@GetMapping("/categorie/{categorie}/{nomAgence}")
+    //List<Vehicule> getVehiculeByCategorieAndAgenceName(@PathVariable CategorieVehicule categorie, @PathVariable String nomAgence) {
+    //  return vehiculeService.getVehiculeByCategorieAndAgenceName(categorie, nomAgence);
+    //}
+
 }
