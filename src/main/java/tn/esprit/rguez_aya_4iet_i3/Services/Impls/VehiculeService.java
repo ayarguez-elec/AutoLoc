@@ -1,6 +1,8 @@
 package tn.esprit.rguez_aya_4iet_i3.Services.Impls;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.rguez_aya_4iet_i3.Domain.*;
 import tn.esprit.rguez_aya_4iet_i3.Repositories.IAgenceRepository;
@@ -15,6 +17,7 @@ import java.math.BigDecimal;
 import java.util.List;
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class VehiculeService implements IVehiculeService {
 
 
@@ -157,6 +160,11 @@ public class VehiculeService implements IVehiculeService {
     public List<Vehicule> getVehiculeByCategorieAndAgenceName(CategorieVehicule categorie, String nomAgence) {
         // Call the @Query method from the repository
         return vehiculeRepository.findByCategorieAndAgenceNameWithQuery(categorie, nomAgence);
+    }
+    @Scheduled(cron="*/15 * * * * *")
+    @Override
+    public void alerte() {
+        log.info("alerte");
     }
 
     //@Override
